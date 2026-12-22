@@ -41,6 +41,33 @@ p{font-size:17px;line-height:1.75;color:#e0dfef}
 .footer{text-align:center;font:11px Arial,sans-serif;color:#aaa7ce;padding:8px}
 .sparkle{position:fixed;pointer-events:none;z-index:9;animation:float 1.6s ease-out forwards;font-size:22px}
 @keyframes float{to{transform:translateY(-120px) rotate(25deg);opacity:0}}
+  .video-layout{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:24px;
+  align-items:center;
+  margin:25px 0;
+}
+.video-frame{
+  width:100%;
+  border:1px solid #77709b;
+  border-radius:12px;
+  overflow:hidden;
+  background:#080a12;
+}
+.video-frame video{
+  width:100%;
+  display:block;
+}
+.video-message{
+  background:#292d49;
+  border:1px solid #77709b;
+  border-radius:12px;
+  padding:20px;
+}
+@media(max-width:600px){
+  .video-layout{grid-template-columns:1fr;}
+}
 @media(max-width:460px){.photo-grid{gap:12px}.polaroid{padding:7px 7px 12px}.caption{font-size:12px}p{font-size:16px}}
 </style>
 </head>
@@ -101,9 +128,41 @@ I Love You Baby❤️
 
 Jabse mein tujhse mila hu, meri life ke bhar gaye hai khadde,
 I wish you a very Happy Birthday😂❤️</div>
-<button class="btn" onclick="goTo('finalPage')">One more surprise →</button>
+<button class="btn" onclick="goTo('videoPage')">One more surprise →</button>
 </div></section>
-<section class="page hidden center" id="finalPage"><div class="content">
+<section class="page hidden" id="videoPage">
+  <div class="content">
+    <div class="eyebrow">a little something, just for you ♡</div>
+    <h2>One last memory to watch.</h2>
+
+    <div class="video-layout">
+      <div class="video-frame">
+        <video id="birthdayVideo" controls playsinline preload="metadata">
+          <source src="Birthday-video.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+        <div class="center">
+          <button class="btn" onclick="playBirthdayVideo()">
+            Watch your surprise ▶
+          </button>
+        </div>
+      </div>
+
+      <div class="video-message">
+        <div class="eyebrow">a message for you ♡</div>
+        <p>YOUR PERSONAL MESSAGE GOES HERE</p>
+      </div>
+    </div>
+
+    <div class="center">
+      <button class="btn" onclick="goTo('finalPage')">
+        Continue to the final surprise →
+      </button>
+    </div>
+  </div>
+</section>
+  
+  <section class="page hidden center" id="finalPage"><div class="content">
 <div class="eyebrow">chapter three · a wish under the stars</div><div class="final-heart">🌙</div>
 <h2>Today, the universe celebrates you.</h2>
 <p>I hope life is gentle with your heart, that you keep finding reasons to laugh, and that this year gives you moments you'll want to remember forever.</p>
@@ -119,11 +178,43 @@ I wish you a very Happy Birthday😂❤️</div>
 <div class="footer">a tiny universe, made with love ♡</div>
 </main>
 <script>
-function goTo(id){['welcome','memories','letterPage','shayariPage','finalPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function goTo(id){['welcome','memories','letterPage','shayariPage','videoPage','finalPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
 function openLetter(){document.getElementById('letter').classList.remove('hidden');sprinkle();}
 function reveal(){document.getElementById('secret').classList.remove('hidden');sprinkle();}
 function sprinkle(){const symbols=['♡','✦','♥','✨','☾'];for(let i=0;i<16;i++){const s=document.createElement('span');s.className='sparkle';s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=Math.random()*100+'vw';s.style.top=(55+Math.random()*35)+'vh';document.body.appendChild(s);setTimeout(()=>s.remove(),1700);}}
-async function toggleMusic(){const a=document.getElementById('music'),b=document.getElementById('musicBtn');if(a.paused){try{await a.play();b.textContent='❚❚ Pause background music';}catch(e){b.textContent='Add music.mp3 beside index.html first';}}else{a.pause();b.textContent='▶ Play soft background music';}}
+async function toggleMusic(){
+}const a=document.getElementById('music'),b=document.getElementById('musicBtn');if(a.paused){try{await a.play();b.textContent='❚❚ Pause background music';}catch(e){b.textContent='Add music.mp3 beside index.html first';}}else{a.pause();b.textContent='▶ Play soft background music';}}
+  let resumeMusicAfterVideo = false;
+
+const birthdayVideo = document.getElementById('birthdayVideo');
+const backgroundMusic = document.getElementById('music');
+
+birthdayVideo.addEventListener('play', () => {
+  resumeMusicAfterVideo = !backgroundMusic.paused;
+  backgroundMusic.pause();
+});
+
+function resumeBackgroundMusic() {
+  if (resumeMusicAfterVideo) {
+    resumeMusicAfterVideo = false;
+    backgroundMusic.play().catch(() => {});
+  }
+}
+
+birthdayVideo.addEventListener('pause', resumeBackgroundMusic);
+birthdayVideo.addEventListener('ended', resumeBackgroundMusic);
+
+function playBirthdayVideo() {
+  const playback = birthdayVideo.play();
+
+  if (birthdayVideo.requestFullscreen) {
+    birthdayVideo.requestFullscreen().catch(() => {});
+  } else if (birthdayVideo.webkitEnterFullscreen) {
+    birthdayVideo.webkitEnterFullscreen();
+  }
+
+  playback.catch(() => {});
+}
 </script>
 </body>
 </html>
