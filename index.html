@@ -183,7 +183,7 @@ function openLetter(){document.getElementById('letter').classList.remove('hidden
 function reveal(){document.getElementById('secret').classList.remove('hidden');sprinkle();}
 function sprinkle(){const symbols=['♡','✦','♥','✨','☾'];for(let i=0;i<16;i++){const s=document.createElement('span');s.className='sparkle';s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=Math.random()*100+'vw';s.style.top=(55+Math.random()*35)+'vh';document.body.appendChild(s);setTimeout(()=>s.remove(),1700);}}
 async function toggleMusic(){
-}const a=document.getElementById('music'),b=document.getElementById('musicBtn');if(a.paused){try{await a.play();b.textContent='❚❚ Pause background music';}catch(e){b.textContent='Add music.mp3 beside index.html first';}}else{a.pause();b.textContent='▶ Play soft background music';}}
+const a=document.getElementById('music'),b=document.getElementById('musicBtn');if(a.paused){try{await a.play();b.textContent='❚❚ Pause background music';}catch(e){b.textContent='Add music.mp3 beside index.html first';}}else{a.pause();b.textContent='▶ Play soft background music';}}
   let resumeMusicAfterVideo = false;
 
 const birthdayVideo = document.getElementById('birthdayVideo');
